@@ -17,9 +17,9 @@ function RichText({ content }: { content: string }) {
 export default async function ContentPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const { slug } = params;
+  const { slug } = await params;
   const data = await readSiteData();
   const page = data.pages.find((p) => p.slug === slug);
   if (!page) return notFound();

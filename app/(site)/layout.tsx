@@ -18,7 +18,11 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
 
   return (
     <div className="min-h-dvh bg-[#07070A] text-white">
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(1200px_circle_at_20%_10%,rgba(168,85,247,0.25),transparent_55%),radial-gradient(900px_circle_at_70%_30%,rgba(14,165,233,0.18),transparent_60%),radial-gradient(900px_circle_at_60%_80%,rgba(249,115,22,0.12),transparent_55%)]" />
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-fun bg-[radial-gradient(1200px_circle_at_20%_10%,rgba(168,85,247,0.25),transparent_55%),radial-gradient(900px_circle_at_70%_30%,rgba(14,165,233,0.18),transparent_60%),radial-gradient(900px_circle_at_60%_80%,rgba(249,115,22,0.12),transparent_55%)]" />
+      <div className="pointer-events-none fixed inset-0 -z-10 grain" />
+      <div className="pointer-events-none fixed -z-10 left-[8%] top-[14%] h-56 w-56 rounded-full bg-fuchsia-500/10 blur-2xl blob" />
+      <div className="pointer-events-none fixed -z-10 right-[10%] top-[22%] h-64 w-64 rounded-full bg-sky-400/10 blur-2xl blob [animation-delay:1.3s]" />
+      <div className="pointer-events-none fixed -z-10 right-[18%] bottom-[18%] h-72 w-72 rounded-full bg-orange-400/10 blur-2xl blob [animation-delay:2.1s]" />
 
       <header className="sticky top-0 z-20 border-b border-white/10 bg-black/40 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4">

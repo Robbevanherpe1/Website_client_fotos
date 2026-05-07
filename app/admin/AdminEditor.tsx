@@ -313,27 +313,72 @@ export default function AdminEditor({ initial }: { initial: SiteData }) {
                   </div>
 
                   {g.images.length ? (
-                    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                       {g.images.map((src, i) => (
                         <div
                           key={`${src}-${i}`}
-                          className="flex items-center gap-2 rounded-2xl border border-white/10 bg-black/30 p-3"
+                          className="rounded-2xl border border-white/10 bg-black/30 p-3"
                         >
-                          <div className="min-w-0 flex-1">
-                            <div className="truncate text-xs text-white/75">{src}</div>
+                          <div className="flex items-center gap-3">
+                            <div className="relative h-14 w-14 overflow-hidden rounded-xl border border-white/10 bg-white/5">
+                              {/* Using <img> for simplicity in Admin */}
+                              <img
+                                src={src}
+                                alt=""
+                                className="h-full w-full object-cover"
+                                loading="lazy"
+                              />
+                            </div>
+
+                            <div className="min-w-0 flex-1">
+                              <div className="truncate text-xs text-white/75">{src}</div>
+                              <div className="mt-2 flex flex-wrap gap-2">
+                                <button
+                                  onClick={() => {
+                                    const imgs = [...g.images];
+                                    if (i <= 0) return;
+                                    [imgs[i - 1], imgs[i]] = [imgs[i], imgs[i - 1]];
+                                    const next = [...data.galleries];
+                                    next[idx] = { ...g, images: imgs };
+                                    setData({ ...data, galleries: next });
+                                  }}
+                                  className="inline-flex h-8 items-center justify-center rounded-full border border-white/10 bg-white/5 px-3 text-xs font-semibold text-white/80 hover:bg-white/10 disabled:opacity-40"
+                                  disabled={i === 0}
+                                  type="button"
+                                >
+                                  ↑
+                                </button>
+                                <button
+                                  onClick={() => {
+                                    const imgs = [...g.images];
+                                    if (i >= imgs.length - 1) return;
+                                    [imgs[i + 1], imgs[i]] = [imgs[i], imgs[i + 1]];
+                                    const next = [...data.galleries];
+                                    next[idx] = { ...g, images: imgs };
+                                    setData({ ...data, galleries: next });
+                                  }}
+                                  className="inline-flex h-8 items-center justify-center rounded-full border border-white/10 bg-white/5 px-3 text-xs font-semibold text-white/80 hover:bg-white/10 disabled:opacity-40"
+                                  disabled={i === g.images.length - 1}
+                                  type="button"
+                                >
+                                  ↓
+                                </button>
+                                <button
+                                  onClick={() => {
+                                    const next = [...data.galleries];
+                                    const imgs = [...g.images];
+                                    imgs.splice(i, 1);
+                                    next[idx] = { ...g, images: imgs };
+                                    setData({ ...data, galleries: next });
+                                  }}
+                                  className="inline-flex h-8 items-center justify-center rounded-full border border-red-500/25 bg-red-500/10 px-3 text-xs font-semibold text-red-200 transition hover:bg-red-500/15"
+                                  type="button"
+                                >
+                                  Remove
+                                </button>
+                              </div>
+                            </div>
                           </div>
-                          <button
-                            onClick={() => {
-                              const next = [...data.galleries];
-                              const imgs = [...g.images];
-                              imgs.splice(i, 1);
-                              next[idx] = { ...g, images: imgs };
-                              setData({ ...data, galleries: next });
-                            }}
-                            className="inline-flex h-8 items-center justify-center rounded-full border border-white/10 bg-white/5 px-3 text-xs font-semibold text-white/80 hover:bg-white/10"
-                          >
-                            Remove
-                          </button>
                         </div>
                       ))}
                     </div>
