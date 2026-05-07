@@ -1,0 +1,68 @@
+{
+  "brand": {
+    "name": "Studio Nova",
+    "tagline": "Freelance Photography & Design",
+    "location": "Based in Belgium, available worldwide",
+    "email": "hello@studionova.com",
+    "instagram": "https://instagram.com/",
+    "behance": "https://behance.net/"
+  },
+  "hero": {
+    "headline": "Images that feel like memories.",
+    "subheadline": "Portraits, campaigns, and design systems—crafted with calm, taste, and intention."
+  },
+  "featuredGallerySlugs": ["portraits-2026", "brand-campaign", "product-studio"],
+  "galleries": [
+    {
+      "slug": "portraits-2026",
+      "title": "Portraits 2026",
+      "description": "Natural light, minimal retouching, real presence.",
+      "coverImage": "/uploads/demo/portrait-cover.svg",
+      "images": [
+        "/uploads/demo/portrait-1.svg",
+        "/uploads/demo/portrait-2.svg",
+        "/uploads/demo/portrait-3.svg"
+      ]
+    },
+    {
+      "slug": "brand-campaign",
+      "title": "Brand Campaign",
+      "description": "Bold layout, clean typography, and confident color.",
+      "coverImage": "/uploads/demo/brand-cover.svg",
+      "images": ["/uploads/demo/brand-1.svg", "/uploads/demo/brand-2.svg"]
+    },
+    {
+      "slug": "product-studio",
+      "title": "Product Studio",
+      "description": "Soft shadows. Crisp edges. Studio consistency.",
+      "coverImage": "/uploads/demo/product-cover.svg",
+      "images": [
+        "/uploads/demo/product-1.svg",
+        "/uploads/demo/product-2.svg",
+        "/uploads/demo/product-3.svg"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "services",
+      "title": "Services",
+      "blocks": [
+        {
+          "type": "richText",
+          "content": "I help brands and people look like themselves—at their best. Photography, art direction, and design that stays timeless."
+        },
+        {
+          "type": "list",
+          "title": "Popular work",
+          "items": [
+            "Portrait sessions",
+            "Brand + campaign photography",
+            "Product studio shoots",
+            "Visual identity & layout design"
+          ]
+        }
+      ]
+    }
+  ]
+}
